@@ -46,6 +46,7 @@ A custom Home Assistant integration for [Skylight Frame](https://www.ourskylight
 ### Finding Your Frame ID
 
 You can find your Frame ID by:
+
 1. Opening the Skylight mobile app
 2. Looking at network requests (using a proxy like Charles or mitmproxy)
 3. The Frame ID appears in API calls to `https://app.ourskylight.com/api/frames/{FRAME_ID}/`
@@ -60,12 +61,12 @@ Creates a new chore in your Skylight Frame.
 
 #### Service Parameters
 
-| Parameter | Required | Description | Example |
-|-----------|----------|-------------|---------|
-| `config_entry_id` | No | Config entry ID to use (auto-selected if only one account) | `abc123def456` |
-| `summary` | Yes | The chore title/description | `"Load the dishwasher"` |
-| `emoji_icon` | No | Emoji icon for the chore | `"🧺"` |
-| `category_id` | No | Category ID to assign the chore | `"12812432"` |
+| Parameter         | Required | Description                                                | Example                 |
+| ----------------- | -------- | ---------------------------------------------------------- | ----------------------- |
+| `config_entry_id` | No       | Config entry ID to use (auto-selected if only one account) | `abc123def456`          |
+| `summary`         | Yes      | The chore title/description                                | `"Load the dishwasher"` |
+| `emoji_icon`      | No       | Emoji icon for the chore                                   | `"🧺"`                  |
+| `category_id`     | No       | Category ID to assign the chore                            | `"12812432"`            |
 
 #### Examples
 
@@ -153,6 +154,7 @@ Or use a script to query the API (similar to the login process in `skylight_scra
 ### Authentication Errors
 
 If you receive authentication errors:
+
 - Verify your username and password are correct
 - Make sure your Frame ID is accurate
 - Try removing and re-adding the integration
@@ -160,6 +162,7 @@ If you receive authentication errors:
 ### Connection Errors
 
 If you receive connection errors:
+
 - Check your internet connection
 - Verify that `https://app.ourskylight.com` is accessible
 - Check Home Assistant logs for detailed error messages
@@ -178,6 +181,7 @@ logger:
 ## Credits
 
 This integration is based on reverse-engineered API endpoints from the Skylight Frame service. Special thanks to:
+
 - [Skylight API Documentation](https://github.com/mightybandito/Skylight) by @ramseys1990 and contributors
 - Home Assistant community
 
@@ -192,6 +196,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## Support
 
 If you encounter issues or have questions:
+
 1. Check the [Issues](https://github.com/riyadchowdhury/ha-skylight-tasks/issues) page
 2. Create a new issue with detailed information about your problem
 3. Include relevant logs (with sensitive information removed)
@@ -199,4 +204,3 @@ If you encounter issues or have questions:
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
-
