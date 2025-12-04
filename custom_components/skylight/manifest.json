@@ -1,6 +1,6 @@
 {
   "domain": "skylight",
-  "name": "Skylight",
+  "name": "Skylight-Tasks",
   "codeowners": ["@riyadchowdhury"],
   "config_flow": true,
   "documentation": "https://github.com/riyadchowdhury/ha-skylight-tasks",

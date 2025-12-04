@@ -7,13 +7,13 @@ Get up and running with the Skylight integration in minutes!
 1. **HACS** → **Integrations** → **⋮** → **Custom repositories**
 2. Add: `https://github.com/riyadchowdhury/ha-skylight-tasks`
 3. Category: **Integration**
-4. Search **"Skylight"** → **Download**
+4. Search **"Skylight-Tasks"** → **Download**
 5. **Restart Home Assistant**
 
 ## 2️⃣ Configure (1 minute)
 
 1. **Settings** → **Devices & Services** → **+ Add Integration**
-2. Search **"Skylight"**
+2. Search **"Skylight-Tasks"**
 3. Enter:
    - **Username**: your.email@example.com
    - **Password**: your password

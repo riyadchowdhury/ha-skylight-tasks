@@ -1,4 +1,4 @@
-# Skylight Integration for Home Assistant
+# Skylight-Tasks Integration for Home Assistant
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/custom-components/hacs)
 
@@ -23,7 +23,7 @@ A custom Home Assistant integration for [Skylight Frame](https://www.ourskylight
 5. Add this repository URL: `https://github.com/riyadchowdhury/ha-skylight-tasks`
 6. Select category "Integration"
 7. Click "Add"
-8. Search for "Skylight" in HACS
+8. Search for "Skylight-Tasks" in HACS
 9. Click "Download"
 10. Restart Home Assistant
 
@@ -37,7 +37,7 @@ A custom Home Assistant integration for [Skylight Frame](https://www.ourskylight
 
 1. Go to **Settings** → **Devices & Services**
 2. Click **+ Add Integration**
-3. Search for **Skylight**
+3. Search for **Skylight-Tasks**
 4. Enter your credentials:
    - **Username**: Your Skylight account email
    - **Password**: Your Skylight account password

@@ -29,7 +29,7 @@ If you don't have HACS installed:
 
 ### Step 3: Install Integration
 
-1. In HACS, search for **"Skylight"**
+1. In HACS, search for **"Skylight-Tasks"**
 2. Click on the integration
 3. Click **Download**
 4. Restart Home Assistant
@@ -38,7 +38,7 @@ If you don't have HACS installed:
 
 1. Go to **Settings** → **Devices & Services**
 2. Click **+ Add Integration**
-3. Search for **Skylight**
+3. Search for **Skylight-Tasks**
 4. Enter your credentials:
    - **Username**: Your Skylight email address
    - **Password**: Your Skylight password
@@ -110,7 +110,7 @@ python3 skylight_scrape.py
 
 After configuration, you should see:
 
-1. **In Integrations**: A new Skylight entry with your Frame ID
+1. **In Integrations**: A new Skylight-Tasks entry with your Frame ID
 2. **In Services**: A new `skylight.create_chore` service available
 
 To test the integration:
@@ -155,7 +155,7 @@ To test the integration:
 ### Via HACS
 
 1. Go to HACS → Integrations
-2. Find Skylight integration
+2. Find Skylight-Tasks integration
 3. Click **Update** if available
 4. Restart Home Assistant
 
@@ -168,7 +168,7 @@ To test the integration:
 ## Uninstalling
 
 1. Go to **Settings** → **Devices & Services**
-2. Find the Skylight integration
+2. Find the Skylight-Tasks integration
 3. Click the **three dots** (⋮)
 4. Select **Delete**
 5. Optionally, remove the `custom_components/skylight` folder

@@ -1,6 +1,6 @@
 # Repository Structure
 
-This document describes the structure of the Skylight Home Assistant Integration repository.
+This document describes the structure of the Skylight-Tasks Home Assistant Integration repository.
 
 ## Directory Layout
 

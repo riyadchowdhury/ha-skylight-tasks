@@ -1,4 +1,4 @@
-# Skylight Integration
+# Skylight-Tasks Integration
 
 Integrate your Skylight Frame with Home Assistant to create chores programmatically.
 
@@ -13,7 +13,7 @@ Integrate your Skylight Frame with Home Assistant to create chores programmatica
 
 After installation:
 
-1. Add the Skylight integration via **Settings** → **Devices & Services**
+1. Add the Skylight-Tasks integration via **Settings** → **Devices & Services**
 2. Enter your Skylight credentials and Frame ID
 3. Use the `skylight.create_chore` service to create chores
 
