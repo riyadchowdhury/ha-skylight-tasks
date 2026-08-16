@@ -22,6 +22,7 @@ from .client import (
 from .const import (
     ATTR_CATEGORY_ID,
     ATTR_EMOJI_ICON,
+    ATTR_REWARD_POINTS,
     ATTR_SUMMARY,
     CONF_FRAME_ID,
     DOMAIN,
@@ -70,6 +71,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         summary = call.data[ATTR_SUMMARY]
         emoji_icon = call.data.get(ATTR_EMOJI_ICON)
         category_id = call.data.get(ATTR_CATEGORY_ID)
+        reward_points = call.data.get(ATTR_REWARD_POINTS)
 
         # Validate required parameters
         if not summary:
@@ -81,6 +83,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 summary=summary,
                 emoji_icon=emoji_icon,
                 category_id=category_id,
+                reward_points=reward_points,
             )
             LOGGER.info("Successfully created chore: %s", summary)
             LOGGER.debug("Chore creation result: %s", result)
@@ -105,6 +108,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 vol.Required(ATTR_SUMMARY): cv.string,
                 vol.Optional(ATTR_EMOJI_ICON): cv.string,
                 vol.Optional(ATTR_CATEGORY_ID): cv.string,
+                vol.Optional(ATTR_REWARD_POINTS): vol.Coerce(int),
             }
         ),
     )

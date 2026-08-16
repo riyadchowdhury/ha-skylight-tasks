@@ -33,4 +33,14 @@ create_chore:
       example: "12812432"
       selector:
         text:
+    reward_points:
+      name: Reward points
+      description: Number of reward stars to award for completing the chore.
+      required: false
+      example: 5
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: box
 

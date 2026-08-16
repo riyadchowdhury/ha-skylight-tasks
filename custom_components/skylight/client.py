@@ -82,6 +82,7 @@ class SkylightClient:
         summary: str,
         emoji_icon: str | None = None,
         category_id: str | None = None,
+        reward_points: int | None = None,
     ) -> dict[str, Any]:
         """Create a chore in Skylight.
 
@@ -89,6 +90,7 @@ class SkylightClient:
             summary: The chore summary/title
             emoji_icon: Optional emoji icon for the chore
             category_id: Optional category ID to assign the chore
+            reward_points: Optional number of reward stars for the chore
 
         Returns:
             The created chore data from the API
@@ -105,7 +107,7 @@ class SkylightClient:
             "start_time": None,
             "recurrence_set": None,
             "summary": summary,
-            "reward_points": None,
+            "reward_points": reward_points,
         }
 
         if emoji_icon:
@@ -129,7 +131,7 @@ class SkylightClient:
                     # Try to re-authenticate and retry once
                     await self.async_login()
                     return await self.async_create_chore(
-                        summary, emoji_icon, category_id
+                        summary, emoji_icon, category_id, reward_points
                     )
 
                 if response.status not in (200, 201):
