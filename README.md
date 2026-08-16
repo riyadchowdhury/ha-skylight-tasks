@@ -38,10 +38,33 @@ A custom Home Assistant integration for [Skylight Frame](https://www.ourskylight
 1. Go to **Settings** → **Devices & Services**
 2. Click **+ Add Integration**
 3. Search for **Skylight-Tasks**
-4. Enter your credentials:
-   - **Username**: Your Skylight account email
-   - **Password**: Your Skylight account password
-   - **Frame ID**: Your Skylight Frame ID
+4. Enter your details:
+   - **Username**: Your Skylight account email (used only for the entry name)
+   - **Refresh token**: An OAuth2 refresh token (see [Getting Your Refresh Token](#getting-your-refresh-token))
+   - **Frame ID**: Your Skylight Frame ID (see below)
+   - **Password**: Leave blank (currently unused)
+
+> **Authentication note:** Skylight migrated to OAuth2. The old email/password
+> login (`/api/sessions`) no longer works — it returns an authorization error —
+> so this integration authenticates with a **refresh token** instead. The
+> password field is kept optional only in case Skylight re-enables the OAuth
+> password grant.
+
+### Getting Your Refresh Token
+
+Skylight's web app logs in via an OAuth2 popup and exchanges the result at
+`POST https://app.ourskylight.com/oauth/token`, which returns an `access_token`
+and a `refresh_token`. To grab the `refresh_token`:
+
+1. Open your browser's DevTools → **Network** tab and enable **Preserve log**.
+2. Go to **https://app.ourskylight.com** and log in.
+3. Find the `POST .../oauth/token` request and open its **Response**.
+4. Copy the value of **`refresh_token`** and paste it into the integration.
+
+The integration refreshes and **rotates** this token automatically (Skylight
+issues a new one on every refresh) and persists the latest value, so you only
+need to do this once. If the token is ever revoked, repeat the steps and
+reconfigure the integration.
 
 ### Finding Your Frame ID
 

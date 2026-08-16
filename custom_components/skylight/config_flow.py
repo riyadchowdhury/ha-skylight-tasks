@@ -11,28 +11,31 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .client import SkylightAuthError, SkylightClient, SkylightConnectionError
-from .const import CONF_FRAME_ID, DOMAIN, LOGGER
+from .const import CONF_FRAME_ID, CONF_REFRESH_TOKEN, DOMAIN, LOGGER
 
 DATA_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_USERNAME): str,
-        vol.Required(CONF_PASSWORD): str,
+        # Skylight now uses OAuth2; the refresh_token is what authenticates.
+        # Paste one obtained from a browser login (see the README). Email is
+        # only used for the entry title / unique id. Password is currently
+        # unused (Skylight rejects the OAuth password grant) but kept optional.
+        vol.Required(CONF_REFRESH_TOKEN): str,
         vol.Required(CONF_FRAME_ID): str,
+        vol.Optional(CONF_PASSWORD, default=""): str,
     }
 )
 
 
-async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> None:
-    """Validate the user input allows us to connect.
-
-    Data has the keys from DATA_SCHEMA with values provided by the user.
-    """
+async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> SkylightClient:
+    """Validate the input can authenticate; return the (logged-in) client."""
     session = async_get_clientsession(hass)
     client = SkylightClient(
         session,
         data[CONF_USERNAME],
-        data[CONF_PASSWORD],
+        data.get(CONF_PASSWORD, ""),
         data[CONF_FRAME_ID],
+        refresh_token=(data.get(CONF_REFRESH_TOKEN) or None),
     )
 
     try:
@@ -43,6 +46,8 @@ async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> None:
     except SkylightConnectionError as err:
         LOGGER.error("Connection failed: %s", err)
         raise CannotConnect from err
+
+    return client
 
 
 class SkylightConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -63,7 +68,11 @@ class SkylightConfigFlow(ConfigFlow, domain=DOMAIN):
             self._abort_if_unique_id_configured()
 
             try:
-                await validate_input(self.hass, user_input)
+                client = await validate_input(self.hass, user_input)
+                # Skylight rotates refresh tokens; the pasted one was just
+                # consumed during validation. Store the FRESH rotated token.
+                if client.refresh_token:
+                    user_input[CONF_REFRESH_TOKEN] = client.refresh_token
                 return self.async_create_entry(
                     title=f"Skylight ({user_input[CONF_FRAME_ID]})",
                     data=user_input,
@@ -87,4 +96,3 @@ class CannotConnect(HomeAssistantError):
 
 class InvalidAuth(HomeAssistantError):
     """Error to indicate there is invalid auth."""
-
