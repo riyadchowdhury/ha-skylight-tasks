@@ -10,16 +10,18 @@
     },
     "step": {
       "user": {
-        "description": "Set up your Skylight account to integrate with Home Assistant.",
+        "description": "Skylight uses OAuth2. Paste a refresh token obtained from a browser login (see the integration README) to authenticate.",
         "data": {
           "username": "[%key:common::config_flow::data::username%]",
-          "password": "[%key:common::config_flow::data::password%]",
-          "frame_id": "Frame ID"
+          "refresh_token": "Refresh token",
+          "frame_id": "Frame ID",
+          "password": "[%key:common::config_flow::data::password%]"
         },
         "data_description": {
-          "username": "Your Skylight account email address.",
-          "password": "Your Skylight account password.",
-          "frame_id": "The Frame ID for your Skylight device (found in the Skylight app or API)."
+          "username": "Your Skylight account email address (used for the entry name).",
+          "refresh_token": "OAuth2 refresh token from a browser login to app.ourskylight.com (see README). This is what authenticates.",
+          "frame_id": "The Frame ID for your Skylight device (found in the Skylight app or via /api/frames).",
+          "password": "Currently unused (Skylight rejects the OAuth password grant). Leave blank."
         }
       }
     }
