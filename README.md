@@ -67,6 +67,7 @@ Creates a new chore in your Skylight Frame.
 | `summary`         | Yes      | The chore title/description                                | `"Load the dishwasher"` |
 | `emoji_icon`      | No       | Emoji icon for the chore                                   | `"🧺"`                  |
 | `category_id`     | No       | Category ID to assign the chore                            | `"12812432"`            |
+| `reward_points`   | No       | Number of reward stars for completing the chore            | `5`                     |
 
 #### Examples
 
@@ -79,7 +80,7 @@ data:
   emoji_icon: "🧺"
 ```
 
-**With Category:**
+**With Category and Reward Stars:**
 
 ```yaml
 service: skylight.create_chore
@@ -87,6 +88,7 @@ data:
   summary: "Take out the trash"
   emoji_icon: "🗑️"
   category_id: "12812432"
+  reward_points: 5
 ```
 
 **Multiple Accounts:**

@@ -44,6 +44,10 @@
         "category_id": {
           "name": "Category ID",
           "description": "The category ID to assign the chore to."
+        },
+        "reward_points": {
+          "name": "Reward points",
+          "description": "Number of reward stars to award for completing the chore."
         }
       }
     }
